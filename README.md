@@ -5,7 +5,7 @@ DOT311 Mobil Uygulama Geliştirme I, final projesi. React Native ve Expo ile yap
 - **Ad:** Deniz Kıran
 - **Numara:** 241000110201
 - **Kişisel kural:** Son hane 1. Takım kapasitesi 3, ağırlıklı stat power
-- **Figma:** _bağlantı eklenecek_
+- **Figma:** https://www.figma.com/community/file/1718277807111611349
 
 ## Çalıştırma
 
