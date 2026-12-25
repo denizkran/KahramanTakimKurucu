@@ -3,8 +3,8 @@
 DOT311 Mobil Uygulama Geliştirme I, final projesi. React Native ve Expo ile yapıldı.
 
 - **Ad:** Deniz Kıran
-- **Numara:** _eklenecek_
-- **Kişisel kural:** _numaranın son hanesine göre eklenecek (kapasite, ağırlıklı stat)_
+- **Numara:** 241000110201
+- **Kişisel kural:** Son hane 1. Takım kapasitesi 3, ağırlıklı stat power
 - **Figma:** _bağlantı eklenecek_
 
 ## Çalıştırma
@@ -24,6 +24,7 @@ Telefonda Expo Go ile QR kodu okut ya da tarayıcı için `w` tuşuna bas.
 | `src/screens` | Karşılama, Karakter Listesi, Karakter Detay, Takımım |
 | `src/components` | Tekrar kullanılan bileşenler |
 | `src/theme` | Renkler ve yazı tipleri |
+| `src/constants` | Kişisel takım kuralı |
 | `figma` | Figma'ya aktarılan ekran taslakları (SVG) |
 
 ## Yapay zekâdan yararlanılan kısımlar
