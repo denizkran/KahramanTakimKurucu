@@ -7,6 +7,7 @@ import {
   BarlowCondensed_700Bold,
 } from '@expo-google-fonts/barlow-condensed';
 
+import { KarakterProvider } from './src/context/KarakterContext';
 import AnaStack from './src/navigation/AnaStack';
 
 export default function App() {
@@ -20,10 +21,12 @@ export default function App() {
 
   return (
     <SafeAreaProvider>
-      <NavigationContainer>
-        <StatusBar style="dark" />
-        <AnaStack />
-      </NavigationContainer>
+      <KarakterProvider>
+        <NavigationContainer>
+          <StatusBar style="dark" />
+          <AnaStack />
+        </NavigationContainer>
+      </KarakterProvider>
     </SafeAreaProvider>
   );
 }
