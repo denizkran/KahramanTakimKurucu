@@ -23,6 +23,8 @@ Telefonda Expo Go ile QR kodu okut ya da tarayıcı için `w` tuşuna bas.
 | `src/navigation` | Stack ve Tab navigator |
 | `src/screens` | Karşılama, Karakter Listesi, Karakter Detay, Takımım |
 | `src/components` | Tekrar kullanılan bileşenler |
+| `src/context` | Karakter verisi (tek fetch, tüm ekranlarda ortak) |
+| `src/utils` | Arama için metin sadeleştirme |
 | `src/theme` | Renkler ve yazı tipleri |
 | `src/constants` | Kişisel takım kuralı |
 | `figma` | Figma'ya aktarılan ekran taslakları (SVG) |
@@ -31,3 +33,4 @@ Telefonda Expo Go ile QR kodu okut ya da tarayıcı için `w` tuşuna bas.
 
 - Proje kurulumu, navigasyon iskeleti, `Buton` ve `BosDurum` bileşenleri (Claude)
 - Logo, karşılama arka planı ve Figma ekran taslakları (Claude)
+- Veri çekme (`KarakterContext`), karakter kartı, liste, arama ve rol filtresi (Claude)
