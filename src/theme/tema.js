@@ -14,6 +14,14 @@ export const renkler = {
   speed: '#3E9A6B',
 };
 
+// JSON'daki difficulty değerine göre etiket rengi
+export const zorlukRenkleri = {
+  Kolay: '#2E7D55',
+  Orta: '#96660A',
+  Zor: '#C2412F',
+  'Çok Zor': '#6B1F2A',
+};
+
 export const fontlar = {
   baslik: 'BarlowCondensed_700Bold',
   etiket: 'BarlowCondensed_600SemiBold',
