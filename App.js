@@ -8,6 +8,7 @@ import {
 } from '@expo-google-fonts/barlow-condensed';
 
 import { KarakterProvider } from './src/context/KarakterContext';
+import { TakimProvider } from './src/context/TakimContext';
 import AnaStack from './src/navigation/AnaStack';
 
 export default function App() {
@@ -22,10 +23,12 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <KarakterProvider>
-        <NavigationContainer>
-          <StatusBar style="dark" />
-          <AnaStack />
-        </NavigationContainer>
+        <TakimProvider>
+          <NavigationContainer>
+            <StatusBar style="dark" />
+            <AnaStack />
+          </NavigationContainer>
+        </TakimProvider>
       </KarakterProvider>
     </SafeAreaProvider>
   );
