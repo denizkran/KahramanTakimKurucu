@@ -1,14 +1,20 @@
 import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import BosDurum from '../components/BosDurum';
+import Buton from '../components/Buton';
 import StatBari from '../components/StatBari';
 import ZorlukEtiketi from '../components/ZorlukEtiketi';
 import { STATLAR } from '../constants/statlar';
+import { KAPASITE } from '../constants/takimKurali';
 import { useKarakterler } from '../context/KarakterContext';
+import { useTakim } from '../context/TakimContext';
 import { fontlar, renkler } from '../theme/tema';
 
 export default function KarakterDetayEkrani({ route }) {
   const { id } = route.params;
   const { karakterler } = useKarakterler();
+  const { kayitOkundu, takimDolu, takimdaMi, ekle, cikar } = useTakim();
+  const bosluk = useSafeAreaInsets();
 
   // Yeni istek yok: karakter, daha önce çekilen veri içinden bulunur.
   const karakter = karakterler.find((k) => k.id === id);
@@ -16,6 +22,8 @@ export default function KarakterDetayEkrani({ route }) {
   if (!karakter) {
     return <BosDurum baslik="Karakter bulunamadı" aciklama="Listeye dönüp tekrar dene." />;
   }
+
+  const takimda = takimdaMi(id);
 
   return (
     <View style={styles.ekran}>
@@ -40,6 +48,18 @@ export default function KarakterDetayEkrani({ route }) {
           ))}
         </View>
       </ScrollView>
+
+      <View style={[styles.altBar, { paddingBottom: bosluk.bottom + 14 }]}>
+        {takimda ? (
+          <Buton tur="cizgili" baslik="Takımdan Çıkar" onPress={() => cikar(id)} />
+        ) : (
+          <Buton
+            baslik={takimDolu ? `Takım dolu (${KAPASITE}/${KAPASITE})` : 'Takıma Ekle'}
+            pasif={takimDolu || !kayitOkundu}
+            onPress={() => ekle(id)}
+          />
+        )}
+      </View>
     </View>
   );
 }
@@ -52,5 +72,12 @@ const styles = StyleSheet.create({
   rolSatiri: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 4 },
   rol: { fontSize: 16, color: renkler.soluk },
   aciklama: { fontSize: 16, lineHeight: 23, color: renkler.murekkep, marginTop: 12 },
+  altBar: {
+    paddingHorizontal: 24,
+    paddingTop: 14,
+    borderTopWidth: 1,
+    borderTopColor: renkler.cizgi,
+    backgroundColor: renkler.zemin,
+  },
   statlar: { gap: 14, marginTop: 20 },
 });

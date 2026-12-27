@@ -6,6 +6,7 @@ import KarakterKarti from '../components/KarakterKarti';
 import RolFiltresi from '../components/RolFiltresi';
 import Yukleniyor from '../components/Yukleniyor';
 import { useKarakterler } from '../context/KarakterContext';
+import { useTakim } from '../context/TakimContext';
 import { renkler } from '../theme/tema';
 import { sadelestir } from '../utils/metin';
 
@@ -13,6 +14,7 @@ const TUMU = 'Tümü';
 
 export default function KarakterListesiEkrani({ navigation }) {
   const { karakterler, yukleniyor, hata, tekrarDene } = useKarakterler();
+  const { takimdaMi } = useTakim();
   const [arama, setArama] = useState('');
   const [secilenRol, setSecilenRol] = useState(TUMU);
 
@@ -61,6 +63,7 @@ export default function KarakterListesiEkrani({ navigation }) {
         renderItem={({ item }) => (
           <KarakterKarti
             karakter={item}
+            takimda={takimdaMi(item.id)}
             onPress={() => navigation.navigate('KarakterDetay', { id: item.id })}
           />
         )}
