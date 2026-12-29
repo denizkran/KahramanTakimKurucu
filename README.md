@@ -24,7 +24,7 @@ Telefonda Expo Go ile QR kodu okut ya da tarayıcı için `w` tuşuna bas.
 | `src/screens` | Karşılama, Karakter Listesi, Karakter Detay, Takımım |
 | `src/components` | Tekrar kullanılan bileşenler |
 | `src/context` | Karakter verisi (tek fetch) ve takım (AsyncStorage ile kayıtlı) |
-| `src/utils` | Arama için metin sadeleştirme |
+| `src/utils` | Takım puanı hesabı, arama için metin sadeleştirme |
 | `src/theme` | Renkler ve yazı tipleri |
 | `src/constants` | Kişisel takım kuralı, stat listesi |
 | `figma` | Figma'ya aktarılan ekran taslakları (SVG) |
@@ -35,3 +35,4 @@ Telefonda Expo Go ile QR kodu okut ya da tarayıcı için `w` tuşuna bas.
 - Logo, karşılama arka planı ve Figma ekran taslakları (Claude)
 - Veri çekme (`KarakterContext`), karakter kartı, liste, arama ve rol filtresi (Claude)
 - Karakter detay ekranı, `StatBari`, takım yönetimi (`TakimContext`) ve AsyncStorage kaydı (Claude)
+- Takımım ekranı, `PuanKarti` ve takım puanı hesabı (Claude)
